@@ -37,7 +37,7 @@ export default function middleware(req) {
     'www.arenahub.erikosyah.my.id'
   ];
   
-  if (!mainDomains.includes(hostname)) {
+  if (!mainDomains.includes(hostname) && !hostname.endsWith('.vercel.app')) {
     // It's a subdomain or custom domain!
     // E.g., "gora.localhost:3000" -> subdomain is "gora"
     const slug = hostname.split('.')[0];
