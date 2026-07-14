@@ -7,6 +7,9 @@ import Card from '@/components/ui/Card';
 import LoadingSpinner from '@/components/ui/LoadingSpinner';
 import { apiGetTenants } from '@/lib/api';
 
+const rootDomain = process.env.NEXT_PUBLIC_ROOT_DOMAIN || 'localhost:3000';
+const protocol = rootDomain.includes('localhost') ? 'http' : 'https';
+
 function VenuesContent() {
   const params = useSearchParams();
   const [search, setSearch] = useState(params.get('search') || '');
@@ -34,9 +37,9 @@ function VenuesContent() {
         <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {tenants.map((tenant) => {
             const venueUrl = tenant.slug 
-              ? (typeof window !== 'undefined' 
-                ? `http://${tenant.slug}.localhost:${window.location.port || '3000'}` 
-                : `http://${tenant.slug}.localhost:3000`)
+              ? (rootDomain.includes('localhost') && typeof window !== 'undefined'
+                ? `http://${tenant.slug}.localhost:${window.location.port || '3000'}`
+                : `${protocol}://${tenant.slug}.${rootDomain}`)
               : `/venues/${tenant.id}`;
             return (
               <a key={tenant.id} href={venueUrl} className="block h-full">

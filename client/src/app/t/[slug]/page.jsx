@@ -6,6 +6,8 @@ import Link from 'next/link';
 import { apiGetTenantBySlug } from '@/lib/api';
 import LoadingSpinner from '@/components/ui/LoadingSpinner';
 
+const mainUrl = process.env.NEXT_PUBLIC_MAIN_URL || 'http://localhost:3000';
+
 export default function TenantLandingPage() {
   const { slug } = useParams();
   const [tenant, setTenant] = useState(null);
@@ -45,7 +47,7 @@ export default function TenantLandingPage() {
           <a href="#lapangan" className="text-sm font-semibold text-gray-600 transition-colors hover:text-gray-900">Fasilitas</a>
           <a href="#lokasi" className="text-sm font-semibold text-gray-600 transition-colors hover:text-gray-900">Lokasi</a>
           <Link 
-            href={`http://localhost:3000/fields/${tenant.fields?.[0]?.id || ''}`} 
+            href={`${mainUrl}/fields/${tenant.fields?.[0]?.id || ''}`} 
             className="rounded-full px-5 py-2.5 text-xs font-bold text-white shadow-md transition hover:opacity-90 active:scale-95"
             style={{ backgroundColor: 'var(--color-primary)', boxShadow: '0 4px 10px -2px var(--color-primary)' }}
           >
@@ -136,7 +138,7 @@ export default function TenantLandingPage() {
 
                   <div className="mt-8 pt-4 border-t border-gray-50">
                     <Link 
-                      href={`http://localhost:3000/fields/${field.id}`} 
+                      href={`${mainUrl}/fields/${field.id}`} 
                       className="flex w-full items-center justify-center rounded-xl py-3.5 text-sm font-bold text-white shadow-lg transition-all hover:opacity-90 active:scale-[0.98]"
                       style={{ backgroundColor: 'var(--color-primary)', boxShadow: '0 4px 14px -4px var(--color-primary)' }}
                     >

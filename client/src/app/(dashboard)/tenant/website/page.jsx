@@ -8,6 +8,9 @@ import LoadingSpinner from '@/components/ui/LoadingSpinner';
 import { apiGetMyTenant, apiUpdateMyTenant } from '@/lib/api';
 import { Save, Globe, Palette, Type, Image as ImageIcon } from 'lucide-react';
 
+const rootDomain = process.env.NEXT_PUBLIC_ROOT_DOMAIN || 'localhost:3000';
+const protocol = rootDomain.includes('localhost') ? 'http' : 'https';
+
 export default function TenantWebsitePage() {
   const [tenant, setTenant] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -74,7 +77,7 @@ export default function TenantWebsitePage() {
     );
   }
 
-  const domainURL = form.slug ? `http://${form.slug}.localhost:3000` : null;
+  const domainURL = form.slug ? `${protocol}://${form.slug}.${rootDomain}` : null;
 
   return (
     <div className="mx-auto max-w-3xl space-y-6">
@@ -101,9 +104,9 @@ export default function TenantWebsitePage() {
           </div>
           <div>
             <div className="flex items-center">
-              <span className="flex h-12 items-center rounded-l-xl border border-r-0 border-gray-200 bg-gray-50 px-3 text-sm font-medium text-gray-500">http://</span>
+              <span className="flex h-12 items-center rounded-l-xl border border-r-0 border-gray-200 bg-gray-50 px-3 text-sm font-medium text-gray-500">{protocol}://</span>
               <input type="text" placeholder="namagor" value={form.slug} onChange={(e) => setForm({ ...form, slug: e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, '') })} className="h-12 w-full flex-1 border border-gray-200 px-3 text-sm outline-none transition focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20" required />
-              <span className="flex h-12 items-center rounded-r-xl border border-l-0 border-gray-200 bg-gray-50 px-3 text-sm font-medium text-gray-500">.localhost:3000</span>
+              <span className="flex h-12 items-center rounded-r-xl border border-l-0 border-gray-200 bg-gray-50 px-3 text-sm font-medium text-gray-500">.{rootDomain}</span>
             </div>
             <p className="mt-2 text-xs text-gray-400">Hanya huruf kecil, angka, dan strip (-).</p>
           </div>

@@ -14,6 +14,9 @@ import {
 } from '@/lib/api';
 import { formatCurrency, formatDate, getStatusColor } from '@/lib/utils';
 
+const rootDomain = process.env.NEXT_PUBLIC_ROOT_DOMAIN || 'localhost:3000';
+const protocol = rootDomain.includes('localhost') ? 'http' : 'https';
+
 export default function AdminTenantsPage() {
   const [status, setStatus] = useState('');
   const [tenants, setTenants] = useState([]);
@@ -175,12 +178,12 @@ export default function AdminTenantsPage() {
                   <div>
                     <p className="text-xs font-bold text-gray-400 uppercase tracking-wider">Alamat Subdomain</p>
                     <a 
-                      href={`http://${tenant.slug}.localhost:3000`} 
+                      href={`${protocol}://${tenant.slug}.${rootDomain}`} 
                       target="_blank" 
                       rel="noreferrer" 
                       className="text-emerald-600 font-bold hover:underline block mt-0.5 text-xs"
                     >
-                      http://{tenant.slug}.localhost:3000
+                      {protocol}://{tenant.slug}.{rootDomain}
                     </a>
                   </div>
                 )}
