@@ -15,6 +15,7 @@ Dokumen ini berisi panduan lengkap langkah-demi-langkah mulai dari proses deploy
 4. [Langkah 3: Konfigurasi DNS Records di Domain Provider (Cloudflare / Registrar)](#4-langkah-3-konfigurasi-dns-records-di-domain-provider-cloudflare--registrar)
 5. [Langkah 4: Konfigurasi Kode di Dalam Website (Subdomain Routing Settings)](#5-langkah-4-konfigurasi-kode-di-dalam-website-subdomain-routing-settings)
 6. [Langkah 5: Pengujian dan Pengembangan Lokal (Local Development Testing)](#6-langkah-5-pengujian-dan-pengembangan-lokal-local-development-testing)
+7. [💡 Catatan Penting: Deployment Tanpa Backend (Demo / Offline Mode)](#7--catatan-penting-deployment-tanpa-backend-demo--offline-mode)
 
 ---
 
@@ -43,7 +44,7 @@ Sebelum memulai, pastikan Anda memiliki:
         | :--- | :--- | :--- |
         | **`NEXT_PUBLIC_MAIN_URL`** | `https://arenahub.erikosyah.my.id` | Alamat utama website untuk redirect booking lapangan |
         | **`NEXT_PUBLIC_ROOT_DOMAIN`** | `erikosyah.my.id` | Domain dasar yang digunakan untuk struktur subdomain |
-        | **`NEXT_PUBLIC_API_URL`** | `https://api-arenahub.erikosyah.my.id` *(sesuaikan)* | Endpoint API server backend production Anda |
+        | **`NEXT_PUBLIC_API_URL`** | *Kosongkan (Optional)* | Endpoint API backend. Jika tidak diisi, web otomatis berjalan di mode simulasi offline |
 
 4.  **Deploy**:
     Klik tombol **"Deploy"**. Tunggu beberapa menit hingga proses build selesai. Setelah selesai, Vercel akan memberikan domain default seperti `nama-project.vercel.app`.
@@ -131,3 +132,20 @@ Untuk melakukan pengujian subdomain di komputer lokal sebelum dideploy:
 Anda juga dapat menggunakan layanan DNS mapping gratis seperti `localtest.me` (semua subdomain mengarah ke `127.0.0.1`):
 *   Tambahkan domain lokal tersebut ke daftar `mainDomains` di `middleware.js` jika diperlukan untuk testing.
 *   Akses lewat: `http://gor-harapan.localtest.me:3000`.
+
+---
+
+### 💡 Catatan Penting: Deployment Tanpa Backend (Demo / Offline Mode)
+
+Website frontend (Next.js) Anda **100% siap dijalankan tanpa server database maupun backend API eksternal**.
+
+1.  **Cara Kerjanya**:
+    *   Website menggunakan simulasi database berbasis **`localStorage`** di browser pengunjung yang dikelola oleh file **[api.js](file:///E:/ZedProject/SewaTempat/client/src/lib/api.js)**.
+    *   Seluruh transaksi, pembuatan akun, booking, pembayaran (simulasi), dan pembuatan kustomisasi halaman tenant akan langsung disimpan di perangkat pengguna secara lokal.
+2.  **Kelebihan**:
+    *   Sangat hemat biaya karena Anda hanya perlu mendeploy Next.js ke Vercel secara gratis.
+    *   Sangat cepat dimuat karena tidak memerlukan waktu tunggu respons dari database online.
+    *   Sempurna untuk tujuan **Live Demo**, presentasi produk, maupun portofolio interaktif.
+3.  **Batasan**:
+    *   Data yang ditambahkan atau diubah bersifat mandiri per-perangkat. Perubahan yang Anda lakukan pada browser laptop Anda tidak akan terlihat oleh pengguna lain yang membukanya lewat perangkat HP mereka.
+    *   Jika pengguna melakukan pembersihan histori/cache browser, data simulasi akan kembali ke kondisi semula.
