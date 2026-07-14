@@ -1,0 +1,14 @@
+{
+  "name": "sewatempat",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "client:dev": "cd client && npm run dev",
+    "server:dev": "cd server && npm run dev",
+    "client:build": "cd client && npm run build",
+    "server:start": "cd server && npm start",
+    "prisma:generate": "cd server && npx prisma generate",
+    "prisma:migrate": "cd server && npx prisma migrate dev",
+    "dev:hint": "echo Run client and server in two separate PowerShell windows"
+  }
+}
